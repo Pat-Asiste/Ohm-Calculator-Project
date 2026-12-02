@@ -5,9 +5,10 @@
     <title>Calculadora de Resistencia eléctrica</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
+    <meta name="theme-color" content="#000000">
+    <link rel="manifest" href="./manifest.json">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
-    <meta name="google-site-verification" content="XBke1z46XdfGZtpOyXiMWU96zLNijDeb69ezoE9xg7g" />
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -70,7 +71,7 @@
             <button id="convertButton" onclick="resistencia()">Convertir</button>
             <span>
                 <input id="salidaTxt" type="text">
-                <select id="unidad" onchange="resistencia()">
+                <select id="unidad">
                     <option value="1">Ω</option>
                     <option value="1000">kΩ</option>
                     <option value="1000000">MΩ</option>
@@ -80,6 +81,17 @@
     </div>
 
     </div>
+
+    <!-- Registro del Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registrado correctamente:', reg.scope))
+                    .catch(err => console.error('Error al registrar SW:', err));
+            });
+        }
+    </script>
 </body>
 
 </html>
